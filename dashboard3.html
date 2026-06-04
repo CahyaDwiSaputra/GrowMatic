@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grow Matic - Dashboard 1</title>
+    <meta name="description" content="Monitoring and control system for your smart garden" />
+    <meta name="theme-color" content="#00BFA5" />
+    <link rel="manifest" href="manifest.json" id="manifest-placeholder" />
+    <link rel="icon" type="image/png" href="assets/images/logo.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="assets/images/logo.png" />
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-moment@1.0.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <script>
+      const CURRENT_DEVICE_HOSTNAME = "grow-matic-3";
+      const CURRENT_THINGER_DEVICE_ID = "grow_matic3";
+      const CURRENT_BUCKET_ID = "bucket_grow3";
+      const THINGER_USERNAME_DASHBOARD = "c4h10V2";
+      const THINGER_API_TOKEN_DASHBOARD = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJUb2tlbl9CYWNrZW5kXzIiLCJzdnIiOiJhcC1zb3V0aGVhc3QuYXdzLnRoaW5nZXIuaW8iLCJ1c3IiOiJjNGgxMFYyIn0.hAg5NIxiXexTe05Lz9ox9CoRwlTBUW9dnPvWDcZBohU"; 
+    </script>
+  </head>
+  <body>
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>Menu</h2>
+        <button class="close-btn" id="close-sidebar"><i class="fas fa-times"></i></button>
+      </div>
+      <ul class="sidebar-menu">
+        <div id="dynamic-dashboards"></div>
+        <li><a href="setting.html"><i class="fas fa-cog"></i><span>Settings</span></a></li>
+        <li><a href="profile.html"><i class="fas fa-user"></i><span>Profile</span></a></li>
+        <div class="menu-spacer"></div>
+        <li class="logout-item"><a href="/"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a></li>
+      </ul>
+    </div>
+
+    <div class="app-container">
+      <div class="header">
+        <button class="menu-btn"><i class="fas fa-bars"></i></button>
+        <div class="user-info">
+          <div>
+            <div class="user-greeting"><b>DASHBOARD 1</b></div>
+          </div>
+        </div>
+        <div class="weather-info">
+          <i class="fas fa-cloud"></i>
+          <div><div class="weather-temp" id="outside-temp">--°</div></div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card metric-card">
+          <div class="card-icon"><i class="fas fa-temperature-high"></i></div>
+          <div class="card-title">Suhu</div>
+          <div class="metric-value">
+            <div class="value" id="suhu-value">--</div>
+            <div class="unit">°C</div>
+          </div>
+          <div class="switch-container">
+            <span>Status</span><span class="active-devices">Real-time</span>
+          </div>
+        </div>
+
+        <div class="card metric-card">
+          <div class="card-icon accent"><i class="fas fa-tint"></i></div>
+          <div class="card-title">Kelembaban</div>
+          <div class="metric-value">
+            <div class="value" id="kelembaban-value">--</div>
+            <div class="unit">%</div>
+          </div>
+          <div class="switch-container">
+            <span>Status</span><span class="active-devices">Real-time</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-power-off"></i></div>
+          <div class="card-title">Pompa</div>
+          <div class="active-devices" id="relay-status">Status: OFF</div>
+          <div class="switch-container">
+            <span>Kontrol</span>
+            <label class="switch">
+              <input type="checkbox" id="pompa-toggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon accent"><i class="fas fa-robot"></i></div>
+          <div class="card-title">Mode Otomatis</div>
+          <div class="active-devices" id="auto-mode-status">Status: Nonaktif</div>
+          <div class="switch-container">
+            <span>Otomatis</span>
+            <label class="switch">
+              <input type="checkbox" id="auto-mode-toggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="scheduler-container">
+        <div class="scheduler-header">
+          <h4><i class="fas fa-calendar-alt header-icon"></i>Pengaturan Jadwal</h4>
+          <div class="switch-container">
+            <span id="schedule-mode-status">Mode Jadwal</span>
+            <label class="switch">
+              <input type="checkbox" id="schedule-mode-toggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="scheduler-content">
+          <div class="schedule-list-wrapper">
+            <h4>Jadwal Aktif</h4>
+            <ul id="schedule-list"></ul>
+          </div>
+          <div class="add-schedule-wrapper">
+            <h4>Tambah Jadwal Baru</h4>
+            <form id="add-schedule-form">
+              <div class="time-input-group">
+                <label for="start-hour">Waktu Mulai</label>
+                <div class="time-inputs">
+                  <input type="number" id="start-hour" placeholder="JJ" min="0" max="23" required />
+                  <span>:</span>
+                  <input type="number" id="start-minute" placeholder="MM" min="0" max="59" required />
+                </div>
+              </div>
+              <div class="time-input-group">
+                <label for="end-hour">Waktu Selesai</label>
+                <div class="time-inputs">
+                  <input type="number" id="end-hour" placeholder="JJ" min="0" max="23" required />
+                  <span>:</span>
+                  <input type="number" id="end-minute" placeholder="MM" min="0" max="59" required />
+                </div>
+              </div>
+              <button type="submit" class="add-schedule-btn">
+                <i class="fas fa-plus-circle"></i> Tambah
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="consumption">
+        <div class="consumption-header">
+          <div>
+            <div class="consumption-cost">Data History</div>
+            <div class="consumption-label">Monitoring</div>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="consumption-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      if (localStorage.getItem("isLoggedIn") !== "true") {
+        window.location.href = "index.html";
+      } else if (localStorage.getItem("userRole") !== "admin") {
+        const sn1 = localStorage.getItem("serialNumber");
+        const sn2 = localStorage.getItem("serialNumber2");
+        if (sn1 !== "grow_matic3" && sn1 !== "grow_matic_3" && sn2 !== "grow_matic3" && sn2 !== "grow_matic_3") {
+            if (sn1 === "grow-matic" || sn1 === "grow_matic" || sn2 === "grow-matic" || sn2 === "grow_matic") window.location.href = "dashboard.html";
+            else if (sn1 === "grow_matic2" || sn1 === "grow_matic_2" || sn2 === "grow_matic2" || sn2 === "grow_matic_2") window.location.href = "dashboard2.html";
+            else if (sn1 === "grow_matic4" || sn1 === "grow_matic_4" || sn2 === "grow_matic4" || sn2 === "grow_matic_4") window.location.href = "dashboard4.html";
+            else window.location.href = "index.html";
+        }
+      }
+    </script>
+    <script src="assets/js/sidebar.js"></script>
+    <script src="assets/js/app-core.js"></script>
+    <script src="assets/js/weather.js"></script>
+  </body>
+</html>

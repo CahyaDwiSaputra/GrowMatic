@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grow Matic - Pengaturan</title>
+    <meta name="theme-color" content="#00BFA5" />
+    <link rel="manifest" href="manifest.json" id="manifest-placeholder" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="assets/images/logo.png"
+      sizes="192x192"
+    />
+    <link rel="apple-touch-icon" href="assets/images/logo.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/setting.css" />
+    <style>
+      .password-input-group {
+        position: relative;
+      }
+      .password-toggle {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--text-color);
+        cursor: pointer;
+        font-size: 1rem;
+        padding: 5px;
+        z-index: 10;
+      }
+      .warning-box {
+        background-color: #fff3cd;
+        color: #856404;
+        padding: 15px;
+        border: 1px solid #ffeeba;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        text-align: left;
+      }
+      .warning-box h4 {
+        margin-top: 0;
+        color: #856404;
+      }
+      .warning-box ul {
+        margin-bottom: 0;
+        padding-left: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>Menu</h2>
+        <button class="close-btn" id="close-sidebar">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <ul class="sidebar-menu">
+        <div id="dynamic-dashboards"></div>
+        <li><a href="setting.html"><i class="fas fa-cog"></i><span>Pengaturan</span></a></li>
+        <li><a href="profile.html"><i class="fas fa-user"></i><span>Profil</span></a></li>
+        <div class="menu-spacer"></div>
+        <li class="logout-item"><a href="/"><i class="fas fa-sign-out-alt"></i><span>Keluar</span></a></li>
+      </ul>
+    </div>
+
+    <div class="app-container">
+      <!-- Header -->
+      <div class="header">
+        <button class="menu-btn">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="user-info">
+          <div>
+            <div class="user-greeting"><b>PENGATURAN</b></div>
+          </div>
+        </div>
+        <div class="weather-info">
+          <i class="fas fa-cog"></i>
+        </div>
+      </div>
+
+      <!-- Konten Pengaturan -->
+      <div class="settings-container">
+        <!-- Kartu Konfigurasi WiFi -->
+        <div class="settings-card">
+          <h2 class="settings-title">
+            <i class="fas fa-wifi"></i> Konfigurasi WiFi Global
+          </h2>
+
+          <div class="warning-box">
+              <h4><i class="fas fa-exclamation-triangle"></i> Peringatan Penting</h4>
+              <ul>
+                  <li>Fitur ini akan mengirim perintah ganti WiFi ke <strong>semua perangkat</strong> (GrowMatic 1-4) melalui cloud.</li>
+                  <li>Setelah disimpan, setiap perangkat akan restart untuk mencoba terhubung ke jaringan baru.</li>
+                  <li>Memasukkan kredensial yang salah dapat menyebabkan semua perangkat kehilangan koneksi internet.</li>
+              </ul>
+          </div>
+
+          <form id="wifiForm">
+            <!-- Input teks untuk SSID -->
+            <div class="form-group">
+                <label for="wifi-ssid-input">Nama WiFi (SSID)</label>
+                <input
+                  type="text"
+                  id="wifi-ssid-input"
+                  class="form-control"
+                  placeholder="Masukkan nama WiFi baru"
+                  required
+                />
+            </div>
+            
+            <div class="form-group">
+              <label for="wifi-password">Password WiFi</label>
+              <div class="password-input-group">
+                <input
+                  type="password"
+                  id="wifi-password"
+                  class="form-control"
+                  placeholder="Kosongkan jika tanpa password"
+                />
+                <button type="button" id="toggle-password" class="password-toggle">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tombol submit WiFi -->
+            <button type="submit" class="btn-save" id="submit-wifi-btn">
+              <i class="fas fa-save"></i> Kirim Konfigurasi ke Semua Perangkat
+            </button>
+          </form>
+        </div>
+
+        <!-- Kartu Info Sistem -->
+        <div class="settings-card">
+          <h2 class="settings-title">
+            <i class="fas fa-info-circle"></i> Informasi Sistem
+          </h2>
+          <div class="form-group">
+            <label>Versi Aplikasi</label>
+            <input type="text" class="form-control" value="Grow Matic v2.3.0 (Cloud)" readonly/>
+          </div>
+          <div class="form-group">
+            <label>Terakhir Diperbarui</label>
+            <input type="text" class="form-control" value="2025-06-28 02:45:00" readonly/>
+          </div>
+        </div>
+      </div>
+    </div>
+      <script>
+      if (localStorage.getItem("isLoggedIn") !== "true") {
+        window.location.href = "index.html";
+      }
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- Pastikan path ke script.js dan sidebar.js sudah benar -->
+    <script src="assets/js/sidebar.js"></script>
+    <script src="assets/js/setting.js"></script> 
+    <script src="assets/js/app-core.js"></script>
+  </body>
+</html>

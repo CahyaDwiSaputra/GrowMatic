@@ -1,0 +1,805 @@
+/* 1. DASAR & RESET */
+:root {
+    --bg-color: #E0E5EC;
+    --shadow-light: #ffffff;
+    --shadow-dark: #b8bec7; /* Warna shadow lebih soft agar tidak kotor */
+    --primary-teal: #00BFA5;
+    --accent-coral: #E8956F;
+    --text-color: #2d3436;
+    --text-sub: #636e72;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Inter', 'Segoe UI', sans-serif; /* Menggunakan Inter agar modern */
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* 2. NAVIGATION (Fixing image_b05407.png) */
+/* Container Utama Navbar */
+.navbar {
+    position: fixed; /* Membuatnya nempel di atas */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999; /* Agar tidak tertimpa konten lain */
+    background: rgba(224, 229, 236, 0.85); /* Warna dasar neumorph dengan transparansi */
+    backdrop-filter: blur(12px); /* Efek blur kaca */
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 12px 0;
+    transition: all 0.3s ease;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; /* Logo kiri, Tombol kanan */
+    align-items: center;
+    padding: 0 24px;
+}
+
+/* Styling Logo & Teks */
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-logo {
+    height: 40px; /* Sesuaikan ukuran logo jamurmu */
+    width: auto;
+    filter: drop-shadow(2px 2px 4px rgba(163, 177, 198, 0.5));
+}
+
+.nav-brand {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #2d3748;
+    letter-spacing: -0.5px;
+}
+
+/* Styling Tombol */
+.nav-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.nav-btn {
+    padding: 10px 24px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+/* Tombol Login (Neumorph Timbul) */
+.btn-login {
+    color: #4a5568;
+    background: #E0E5EC;
+    box-shadow: 5px 5px 10px rgba(163, 177, 198, 0.5), 
+                -5px -5px 10px rgba(255, 255, 255, 0.8);
+}
+
+.btn-login:hover {
+    box-shadow: 2px 2px 5px rgba(163, 177, 198, 0.5), 
+                -2px -2px 5px rgba(255, 255, 255, 0.8);
+    transform: translateY(1px);
+}
+
+/* Tombol Sign Up (Teal Gradient) */
+.btn-signup {
+    color: #ffffff;
+    background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+    box-shadow: 4px 4px 10px rgba(20, 184, 166, 0.3);
+}
+
+.btn-signup:hover {
+    box-shadow: 6px 6px 15px rgba(20, 184, 166, 0.4);
+    transform: translateY(-2px);
+}
+
+/* PENTING: Tambahkan margin di body agar konten tidak tertutup navbar */
+body {
+    padding-top: 80px; 
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px; /* Jarak antar tombol */
+    margin-top: 30px;
+    align-items: center;
+}
+
+/* 1. Atur Kontainer Utamanya (Kartu Putih Besar) */
+.hero-image-card {
+    background: #E0E5EC; /* Warna background Neumorphism */
+    border-radius: 40px;
+    padding: 20px; /* Jarak antara pinggir kartu dengan gambar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Pastikan kartu ini punya ukuran yang pas di grid */
+    width: 100%; 
+    max-width: 550px; 
+    height: 400px; /* Sesuaikan tinggi agar proporsional */
+    box-shadow: 20px 20px 60px #bebebe, 
+                -20px -20px 60px #ffffff;
+}
+
+/* 2. Atur Pembungkus Gambar (Image Wrapper) */
+.image-wrapper {
+    width: 100%;
+    height: 100%;
+    border-radius: 25px; /* Sedikit melengkung di dalam */
+    overflow: hidden; /* Agar gambar tidak keluar dari lengkungan */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 3. INI KUNCINYA: Atur Tag Gambarnya (img) */
+.image-wrapper img {
+    width: 100%;   /* Gambar akan memenuhi lebar pembungkus */
+    height: 100%;  /* Gambar akan memenuhi tinggi pembungkus */
+    
+    /* Pilih satu dari dua opsi di bawah ini sesuai keinginan dosen/desain: */
+    
+    /* Opsi A: Memenuhi kartu, mungkin ada bagian yang terpotong sedikit (Rapi & Penuh) */
+    object-fit: cover; 
+    
+    /* Opsi B: Seluruh gambar terlihat, mungkin ada ruang kosong di pinggir (Proporsional) */
+    /* object-fit: contain; */
+    
+    object-position: center; /* Pastikan bagian tengah gambar yang fokus */
+}
+
+.btn {
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+    text-align: center;
+    min-width: 160px; /* Memastikan lebar tombol sama */
+}
+
+/* Tombol Start Free Trial (Teal Gradient) */
+.btn-primary {
+    background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+    color: white;
+    box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.6), 
+                -6px -6px 12px rgba(255, 255, 255, 0.5);
+}
+
+/* Tombol Watch Demo (Neumorph Glass) */
+.btn-secondary {
+    background: #E0E5EC;
+    color: #4a5568;
+    box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5), 
+                -6px -6px 12px rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* 3. HERO SECTION (Sesuai Referensi) */
+.hero {
+    display: flex;
+    align-items: center;
+    padding: 80px 10% 120px;
+    gap: 60px;
+}
+
+.hero-content {
+    flex: 1.2;
+    text-align: left;
+}
+
+.hero-content h1 {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: var(--text-sub);
+    margin-bottom: 40px;
+    max-width: 520px;
+}
+
+.hero-visual {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.neumorph-card-large {
+    width: 380px;
+    height: 240px;
+    background: var(--bg-color);
+    border-radius: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 15px 15px 30px var(--shadow-dark), -15px -15px 30px var(--shadow-light);
+}
+
+.neumorph-card-large i {
+    font-size: 45px;
+    color: var(--primary-teal);
+    margin-bottom: 15px;
+}
+
+/* 4. UTILITY SECTIONS */
+
+/* Update Selector untuk area Live System */
+/* Sesuaikan nama class ini dengan yang ada di HTML-mu */
+.live-system-section {
+    background-color: #E0E5EC; /* Warna abu-abu yang sama dengan Navbar */
+    padding: 80px 20px;
+    text-align: center;
+    border-radius: 0;           /* Hapus lengkungan putih yang memotong */
+    margin: 0;                  /* Pastikan tidak ada celah antar section */
+}
+
+/* Pastikan judul dan sub-judul tidak terbungkus div putih */
+.live-system-section h2 {
+    color: #2d3748;
+    margin-bottom: 40px;
+}
+
+/* Pastikan container kartunya juga tidak memiliki background putih */
+.snapshot-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    background: transparent; /* Pastikan transparan */
+}
+
+.section { padding: 100px 10%; text-align: center; }
+.section-title { font-size: 36px; font-weight: 800; margin-bottom: 60px; }
+.grey-bg { background-color: rgba(255,255,255,0.2); border-radius: 50px; }
+
+/* 5. GRID SYSTEM (Clean & Responsive) */
+.grid-4, .grid-3, .grid-2 { 
+    display: grid; 
+    gap: 35px; 
+    margin-top: 40px; 
+}
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }
+
+/* 6. NEUMORPHIC CARDS (image_b0c463.png) */
+.feature-card, .stat-card, .report-card {
+    padding: 45px 30px;
+    background: var(--bg-color);
+    border-radius: 25px;
+    box-shadow: 10px 10px 20px var(--shadow-dark), -10px -10px 20px var(--shadow-light);
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover { transform: translateY(-5px); }
+
+.icon-box i { font-size: 32px; color: var(--primary-teal); margin-bottom: 25px; display: block; }
+
+/* Update Selector untuk seluruh area Smart Features */
+.smart-features-section {
+    background-color: #ffffff; /* Mengubah latar belakang menjadi putih murni */
+    padding: 100px 20px;       /* Memberi ruang atas dan bawah agar lega */
+    border-radius: 60px;       /* Membuat lengkungan besar di seluruh section */
+    text-align: center;        /* Memastikan judul berada di tengah */
+    margin: 40px 0;            /* Memberi jarak antar section */
+}
+
+/* Mengatur container kartu di dalamnya */
+.features-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+    flex-wrap: wrap;           /* Agar responsif di layar kecil */
+}
+
+/* Kartu tetap menggunakan warna dasar sistem agar kontras di atas putih */
+.feature-card {
+    background: #E0E5EC;       /* Warna abu-abu terang neumorph */
+    padding: 40px 30px;
+    border-radius: 30px;
+    width: 280px;
+    box-shadow: 9px 9px 16px rgba(163, 177, 198, 0.6), 
+                -9px -9px 16px rgba(255, 255, 255, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px); /* Efek melayang saat kursor di atasnya */
+}
+
+/* 7. LIVE SNAPSHOT STATS */
+.stat-card small {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-sub);
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.stat-card h2 { 
+    font-size: 42px; 
+    font-weight: 800;
+    margin: 15px 0; 
+}
+.stat-card h2.off { color: #ff5252; }
+
+/* 8. BUTTONS & CONTROLS */
+.btn-primary { 
+    background: var(--primary-teal); 
+    color: white; 
+    border: none; 
+    padding: 16px 35px; 
+    border-radius: 12px; 
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 4px 4px 10px rgba(0, 191, 165, 0.3);
+}
+
+.btn-report { 
+    width: 100%; 
+    border: none; 
+    padding: 14px; 
+    border-radius: 12px; 
+    margin-top: 15px; 
+    font-weight: 600;
+    cursor: pointer; 
+    color: white; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+.excel { background: #27ae60; }
+.pdf { background: #e67e22; }
+
+/* 9. TOGGLE SWITCH (image_b0c463.png) */
+.toggle-container {
+    margin-top: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px 30px;
+    background: var(--bg-color);
+    border-radius: 50px;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+}
+
+.reporting-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+    padding: 40px 20px;
+}
+
+/* Sesuaikan nama class ini dengan yang kamu pakai di HTML */
+.admin-reporting {
+    background-color: #E0E5EC; /* Samakan dengan warna dasar landing page */
+    padding: 80px 20px;
+    text-align: center;
+    border-radius: 0;           /* Hapus lengkungan putih yang memotong */
+    margin: 0;                  /* Pastikan rapat dengan section atas/bawah */
+}
+
+/* Pastikan judul tidak terbungkus background putih */
+.admin-reporting h2 {
+    color: #2d3748;
+    margin-bottom: 10px;
+}
+
+.admin-reporting .section-title {
+    margin-bottom: 15px;
+    font-size: 2.5rem; /* Sesuaikan ukuran jika perlu */
+    font-weight: 800;
+}
+
+/* Menghilangkan 'pulau putih' dan garis horizontal pada Admin Reporting */
+.admin-reporting, 
+.admin-reporting-section,
+.admin-reporting-container {
+    background-color: #E0E5EC !important; /* Memaksa warna abu-abu */
+    background: #E0E5EC !important;
+    border: none !important;              /* Menghilangkan garis border jika ada */
+    box-shadow: none !important;          /* Menghilangkan shadow pada container utama */
+    padding: 80px 20px;
+    width: 100%;
+    border-radius: 0 !important;          /* Menghapus lengkungan yang memicu warna putih */
+}
+
+/* Pastikan judul dan subtitle juga berada di background yang sama */
+.admin-reporting h2, 
+.admin-reporting p {
+    background-color: transparent !important;
+    margin-bottom: 20px;
+}
+
+/* Kartu tetap harus menonjol dengan efek Neumorphism */
+.report-card {
+    background: #E0E5EC;
+    border-radius: 25px;
+    padding: 35px;
+    /* Efek timbul di atas background abu-abu */
+    box-shadow: 9px 9px 16px rgba(163, 177, 198, 0.6), 
+                -9px -9px 16px rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Garis pemisah di dalam kartu agar tetap bersih */
+.stat-item, .audit-list li {
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    padding: 12px 0;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card-header i { font-size: 1.5rem; }
+.icon-teal { color: #14b8a6; }
+.icon-orange { color: #e67e22; }
+
+.report-content {
+    flex-grow: 1;
+    margin-bottom: 20px;
+}
+
+/* Label Status (Ganti Button) */
+.feature-tag {
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tag-excel {
+    background: rgba(46, 204, 113, 0.1);
+    color: #27ae60;
+    border: 1px dashed #27ae60;
+}
+
+.tag-pdf {
+    background: rgba(230, 126, 34, 0.1);
+    color: #d35400;
+    border: 1px dashed #d35400;
+}
+
+.stat-item, .audit-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+    font-size: 0.9rem;
+    color: #4a5568;
+}
+
+.log-time { color: #a0aec0; font-weight: 600; }
+
+/* Update Selector Kontainer Utama Jaringan */
+.smart-network {
+    background-color: #ffffff; /* Ubah background menjadi PUTIH */
+    padding: 100px 20px; /* Pertahankan padding atas/bawah agar lega */
+    text-align: center; /* Judul tetap di tengah */
+    
+    /* Tambahkan Border Radius Melengkung Besar seperti di gambar */
+    /* Ini akan menciptakan pemisahan visual yang jelas */
+    border-radius: 50px; 
+}
+
+/* Pertahankan selector kontainer kartu di dalamnya */
+.network-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch; /* Memastikan tinggi kartu sama semua */
+    gap: 30px;
+    margin-top: 50px;
+    padding: 20px;
+}
+
+/* Pastikan bayangan (shadow) pada kartu tetap seragam agar rapi */
+.network-card {
+    background: #E0E5EC; /* Kartu tetap berwarna abu-abu terang */
+    padding: 40px 30px;
+    border-radius: 30px;
+    width: 280px; /* Lebar tetap agar seragam */
+    text-align: center;
+    /* Gunakan bayangan yang sudah seragam dan konsisten */
+    box-shadow: 9px 9px 16px rgba(163, 177, 198, 0.6), 
+                -9px -9px 16px rgba(255, 255, 255, 0.5);
+    transition: transform 0.3s ease;
+}
+
+/* Menghilangkan penonjolan berlebih jika ada hover */
+.network-card:hover {
+    transform: translateY(-5px);
+}
+
+.step-number {
+    width: 45px;
+    height: 45px;
+    background: #14b8a6;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 3px 3px 6px rgba(163, 177, 198, 0.4);
+}
+
+.network-card h3 {
+    font-size: 1.25rem;
+    color: #2d3748;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.network-card p {
+    font-size: 0.9rem;
+    color: #718096;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.network-arrow {
+    color: #a3b1c6;
+    font-size: 1.5rem;
+}
+
+.switch { position: relative; display: inline-block; width: 50px; height: 26px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: var(--primary-teal); }
+input:checked + .slider:before { transform: translateX(24px); }
+
+/* 10. FOOTER (image_b0c17d.png) */
+.main-footer {
+    background: #E0E5EC;
+    padding: 60px 20px 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr; /* Info lebih lebar, sisanya sama */
+    gap: 40px;
+}
+
+.footer-info h3 { margin-bottom: 15px; }
+.footer-info p { color: #718096; font-size: 0.9rem; }
+
+.footer-links h4, .footer-contact h4 {
+    color: #2d3748;
+    margin-bottom: 20px;
+}
+
+.footer-links ul { list-style: none; padding: 0; }
+.footer-links ul li { margin-bottom: 10px; }
+.footer-links a { 
+    color: #718096; 
+    text-decoration: none; 
+    transition: 0.3s;
+}
+.footer-links a:hover { color: #14b8a6; }
+
+.footer-contact p { color: #718096; margin-bottom: 10px; font-size: 0.9rem; }
+
+/* ====================================================================
+   RESPONSIVE LANDING PAGE
+   ==================================================================== */
+
+/* Tablet: 769px ke bawah */
+@media (max-width: 768px) {
+    /* Navbar */
+    .nav-brand {
+        font-size: 1.3rem;
+    }
+    .nav-btn {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+
+    /* Hero - stack vertikal */
+    .hero {
+        flex-direction: column-reverse;
+        padding: 40px 6% 60px;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .hero-content {
+        flex: none;
+    }
+
+    .hero-content h1 {
+        font-size: 28px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+        max-width: 100%;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .hero-visual {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero-image-card {
+        width: 100%;
+        max-width: 380px;
+        height: 300px;
+    }
+
+    /* Section umum */
+    .section {
+        padding: 60px 6%;
+    }
+
+    .section-title {
+        font-size: 26px;
+        margin-bottom: 40px;
+    }
+
+    /* Features */
+    .smart-features-section {
+        border-radius: 30px;
+        padding: 60px 5%;
+    }
+
+    .features-container {
+        gap: 20px;
+    }
+
+    .feature-card {
+        width: 100%;
+        max-width: 340px;
+    }
+
+    /* Network */
+    .smart-network {
+        border-radius: 30px;
+        padding: 60px 5%;
+    }
+
+    .network-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .network-card {
+        width: 100%;
+        max-width: 360px;
+    }
+
+    .network-arrow {
+        transform: rotate(90deg);
+        display: block;
+    }
+
+    /* Snapshot & Reporting */
+    .snapshot-container,
+    .reporting-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 20px 5%;
+    }
+
+    .report-card {
+        width: 100%;
+        max-width: 380px;
+    }
+
+    /* Footer */
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    /* Grids */
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile kecil: 480px ke bawah */
+@media (max-width: 480px) {
+    body {
+        padding-top: 70px;
+    }
+
+    .nav-container {
+        padding: 0 16px;
+    }
+
+    .nav-brand {
+        font-size: 1.15rem;
+    }
+
+    .nav-actions {
+        gap: 10px;
+    }
+
+    .nav-btn {
+        padding: 7px 12px;
+        font-size: 0.8rem;
+    }
+
+    .hero {
+        padding: 30px 4% 50px;
+    }
+
+    .hero-content h1 {
+        font-size: 24px;
+    }
+
+    .hero-image-card {
+        height: 240px;
+    }
+
+    .btn {
+        min-width: 130px;
+        padding: 11px 20px;
+        font-size: 0.9rem;
+    }
+
+    .stat-card h2 {
+        font-size: 32px;
+    }
+
+    .main-footer {
+        padding: 40px 16px 25px;
+    }
+}

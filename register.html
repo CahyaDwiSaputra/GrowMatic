@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growmatic - Register Account</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #E0E5EC;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .reg-container {
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center; /* Menyejajarkan logo & teks tepat di tengah secara vertikal */
+            justify-content:center; /* Memastikan mepet ke kiri sesuai desain Figma */
+            gap: 15px; /* Memberi jarak antara gambar dan tulisan */
+            margin-bottom: 30px; /* Jarak ke kartu registrasi */
+            padding-left: 10px;
+        }
+
+                /* Container Utama untuk Header (Logo + Teks) */
+        .header-container {
+            text-align: center; /* Rata tengah semua elemen di dalamnya */
+            margin-bottom: 40px; /* Jarak ke kartu registrasi di bawahnya */
+        }
+
+        /* Styling Logo Jamur */
+        .main-logo {
+            width: 80px; /* Ukuran logo disesuaikan, agak besar seperti di login */
+            height: auto;
+            margin-bottom: 15px; /* Jarak logo ke tulisan Grow Matic */
+            /* Efek neumorph drop shadow agar senada */
+            filter: drop-shadow(4px 4px 8px rgba(163, 177, 198, 0.5));
+        }
+
+        /* Styling Tulisan "Grow Matic" */
+        .brand-name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #4a5568; /* Warna abu-abu gelap kebiruan sesuai login */
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        /* Styling Teks Kecil "Smart Garden Monitoring System" */
+        .brand-subtitle {
+            font-size: 0.95rem;
+            color: #718096; /* Warna abu-abu yang lebih muda */
+            margin: 5px 0 0 0; /* Jarak tipis ke atas */
+            font-weight: 400;
+        }
+
+        .brand-logo {
+            width: 50px; /* Ukuran logo disesuaikan */
+            height: auto;
+            filter: drop-shadow(4px 4px 8px rgba(163, 177, 198, 0.4)); /* Agar ada efek timbul/neumorph */
+        }
+
+        .brand-name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #2d3748;
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px; /* Jarak antara gambar dan tulisan */
+            margin-bottom: 30px;
+        }
+
+        .logo-img {
+            width: 45px; /* Sesuaikan ukuran logo */
+            height: 45px;
+            object-fit: contain;
+            /* Efek Neumorphism pada logo agar senada */
+            filter: drop-shadow(3px 3px 5px rgba(163, 177, 198, 0.6));
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            color: #2d3748;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .reg-card {
+            background: #E0E5EC;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 9px 9px 16px rgba(163, 177, 198, 0.6), 
+                        -9px -9px 16px rgba(255, 255, 255, 0.5);
+        }
+
+        .reg-card h2 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: none;
+            outline: none;
+            background: #E0E5EC;
+            box-shadow: inset 6px 6px 10px rgba(163, 177, 198, 0.5), 
+                        inset -6px -6px 10px rgba(255, 255, 255, 0.7);
+            color: #2d3748;
+            transition: all 0.3s ease;
+        }
+
+        /* Tooltip style */
+        .info-btn {
+            background: #E0E5EC;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            margin-left: 10px;
+            box-shadow: 3px 3px 6px rgba(163, 177, 198, 0.4), 
+                        -3px -3px 6px rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            color: #14b8a6;
+            font-size: 0.7rem;
+        }
+
+        .eye-icon {
+            position: absolute;
+            right: 15px;
+            cursor: pointer;
+            color: #718096;
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.6), 
+                        -6px -6px 12px rgba(255, 255, 255, 0.5);
+            transition: transform 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .btn-register:active {
+            transform: scale(0.98);
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 25px;
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .footer-text a {
+            color: #14b8a6;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+    </style>
+</head>
+<body>
+
+<div class="reg-container">
+        <div class="header-container">
+            <img src="assets/images/logo.png" alt="Grow Matic Logo" class="main-logo">
+            <h1 class="brand-name">Grow Matic</h1>
+            <p class="brand-subtitle">Smart Garden Monitoring System</p>
+        </div>
+        <div class="reg-card">
+            <h2>Create Account</h2>
+            
+            <form id="registerForm">
+                <div class="input-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" name="username" class="input-field" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Nomor WA</label>
+                    <input type="tel" name="phone" class="input-field" placeholder="08xxxxxxxxxx" required>
+                </div>
+
+                <div class="input-group">
+                    <div style="display: flex; align-items: center;">
+                        <label>Serial Number Alat 1</label>
+                        <button type="button" class="info-btn" title="Cek di belakang perangkat ESP32 Anda">
+                            <i class="fas fa-info"></i>
+                        </button>
+                    </div>
+                    <input type="text" name="serial_number" class="input-field" placeholder="Enter device serial number" required>
+                </div>
+
+                <div class="input-group">
+                    <div style="display: flex; align-items: center;">
+                        <label>Serial Number Alat 2 (Opsional)</label>
+                    </div>
+                    <input type="text" name="serial_number_2" class="input-field" placeholder="Biarkan kosong jika hanya punya 1 alat">
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" name="password" id="pass" class="input-field" placeholder="Enter password" required>
+                        <i class="fas fa-eye eye-icon" onclick="togglePass('pass')"></i>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="confirmPass" class="input-field" placeholder="Re-enter password" required>
+                        <i class="fas fa-eye eye-icon" onclick="togglePass('confirmPass')"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-register">Register Now</button>
+            </form>
+
+            <div class="footer-text">
+                Already have an account? <a href="login.html">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePass(id) {
+            const field = document.getElementById(id);
+            field.type = field.type === 'password' ? 'text' : 'password';
+        }
+
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('pass').value;
+            const confirmPass = document.getElementById('confirmPass').value;
+
+            // Validasi password cocok
+            if (password !== confirmPass) {
+                alert("Password dan Konfirmasi Password tidak cocok!");
+                return;
+            }
+
+            // Mengambil data form secara otomatis
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                // Fetch ke backend Node.js kamu
+                const response = await fetch('http://localhost:3000/register', { // Tambahkan http://localhost:3000
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams(data)
+                });
+
+                if (response.ok) {
+                    alert('Registrasi Berhasil! Silakan login.');
+                    window.location.href = 'login.html';
+                } else {
+                    alert('Gagal registrasi. Cek koneksi atau Serial Number sudah terpakai.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Terjadi kesalahan pada server.');
+            }
+        });
+    </script>
+</body>
+</html>

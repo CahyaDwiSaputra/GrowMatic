@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grow Matic - Admin Reports</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script>
+    // Validasi Role di Halaman Admin
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+        window.location.href = "index.html";
+    } else if (localStorage.getItem("userRole") !== "admin") {
+        alert("Akses Ditolak! Anda tidak memiliki izin untuk melihat laporan.");
+        window.location.href = "dashboard.html";
+    }
+    </script>
+    
+    <style>
+        body { background-color: #E0E5EC; }
+        .neu-flat {
+            background: #E0E5EC;
+            box-shadow: 8px 8px 16px #bec3ca, -8px -8px 16px #ffffff;
+        }
+        .neu-inset {
+            background: #E0E5EC;
+            box-shadow: inset 6px 6px 12px #bec3ca, inset -6px -6px 12px #ffffff;
+        }
+        .neu-button {
+            background: #E0E5EC;
+            box-shadow: 4px 4px 8px #bec3ca, -4px -4px 8px #ffffff;
+            transition: all 0.2s ease;
+        }
+        .neu-button:active {
+            box-shadow: inset 2px 2px 5px #bec3ca, inset -2px -2px 5px #ffffff;
+            transform: scale(0.98);
+        }
+        .neu-card {
+            background: #E0E5EC;
+            box-shadow: 12px 12px 24px #bec3ca, -12px -12px 24px #ffffff;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #E0E5EC;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bec3ca;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #a3b1c6;
+        }
+    </style>
+</head>
+<body x-data="adminDashboard()" x-init="init()">
+
+    <div class="max-w-md md:max-w-4xl lg:max-w-6xl mx-auto pb-10 md:pt-6">
+        <header class="px-6 py-5 mb-6 neu-flat flex items-center justify-between md:rounded-3xl md:mx-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 rounded-xl neu-inset">
+                    <i data-lucide="activity" class="w-5 h-5" style="color: #5B8FA3;"></i>
+                </div>
+                <h1 class="text-lg font-semibold text-gray-700">Laporan & Log Sistem</h1>
+            </div>
+            <button @click="isSidebarOpen = true" class="p-2.5 rounded-xl neu-button">
+                <i data-lucide="menu" class="w-5 h-5 text-gray-600"></i>
+            </button>
+        </header>
+
+        <div class="px-4 grid grid-cols-1 md:grid-cols-12 gap-6">
+            <!-- Kolom Kiri -->
+            <div class="md:col-span-5 lg:col-span-4 space-y-6">
+                <section class="p-6 rounded-3xl neu-card">
+                    <h2 class="text-sm font-semibold text-gray-600 mb-4">Ringkasan Hari Ini</h2>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl neu-inset text-center">
+                            <div class="flex items-center justify-center gap-2 mb-2">
+                                <i data-lucide="power" class="w-4 h-4" style="color: #5B8FA3;"></i>
+                                <p class="text-xs text-gray-500">Aktivasi Pompa</p>
+                            </div>
+                            <p class="text-2xl font-bold text-gray-700" x-text="todayOnCount">0</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="p-5 rounded-3xl neu-card">
+                    <h3 class="text-sm font-semibold text-gray-600 mb-3 flex items-center gap-2">
+                        <i data-lucide="alert-circle" class="w-4 h-4" style="color: #5B8FA3;"></i>
+                        Ambang Batas Logika Aktif
+                    </h3>
+                    <div class="p-4 rounded-2xl space-y-2 neu-inset">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-gray-600 flex items-center gap-2">
+                                <i data-lucide="thermometer-sun" class="w-3.5 h-3.5 text-[#E8956F]"></i>
+                                Pemicu Suhu
+                            </span>
+                            <span class="font-semibold text-gray-700">> 28°C</span>
+                        </div>
+                        <hr class="border-gray-300">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-gray-600 flex items-center gap-2">
+                                <i data-lucide="droplet" class="w-3.5 h-3.5 text-[#5B8FA3]"></i>
+                                Pemicu Kelembapan
+                            </span>
+                            <span class="font-semibold text-gray-700">< 70%</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="p-5 rounded-3xl neu-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-sm font-semibold text-gray-600">Pilih Sensor Laporan</h3>
+                        <button @click="toggleAll()" 
+                                class="text-[10px] font-bold px-3 py-1.5 rounded-xl neu-button text-gray-600"
+                                :class="allSelected ? 'neu-inset text-[#5B8FA3]' : ''">
+                            <span x-text="allSelected ? 'Batalkan Semua' : 'Pilih Semua'"></span>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <template x-for="device in devices" :key="device.id">
+                            <button @click="device.selected = !device.selected" 
+                                    class="p-4 rounded-2xl text-left transition-all"
+                                    :class="device.selected ? 'neu-inset' : 'neu-button'">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-semibold text-gray-700" x-text="device.name"></span>
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-[#5B8FA3]" x-show="device.selected"></i>
+                                </div>
+                                <div class="flex flex-col gap-1 mt-2">
+                                    <span class="text-[10px] text-gray-500">Suhu: <span class="font-bold text-gray-700" x-text="device.data.temp + '°C'"></span></span>
+                                    <span class="text-[10px] text-gray-500">Kelembaban: <span class="font-bold text-gray-700" x-text="device.data.hum + '%'"></span></span>
+                                </div>
+                                <div class="mt-2 text-[10px] text-gray-500" x-text="device.selected ? 'Terpilih' : 'Klik untuk pilih'"></div>
+                            </button>
+                        </template>
+                    </div>
+                </section>
+
+                <section class="p-5 rounded-3xl neu-card space-y-4 relative">
+                    <div x-show="isExporting" class="absolute inset-0 bg-[#E0E5EC]/70 backdrop-blur-sm rounded-3xl flex items-center justify-center z-10">
+                        <div class="flex items-center gap-2 text-[#5B8FA3] font-bold">
+                            <i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i>
+                            Menyiapkan Data...
+                        </div>
+                    </div>
+                    <h3 class="text-sm font-semibold text-gray-600">Unduh Laporan</h3>
+                    <button @click="exportData('excel')" class="w-full p-4 rounded-2xl neu-button flex items-center gap-4">
+                        <div class="p-3 rounded-xl bg-[#4CAF50] shadow-lg shadow-green-200">
+                            <i data-lucide="file-spreadsheet" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div class="flex-1 text-left">
+                            <p class="text-sm font-semibold text-gray-700">Format Excel</p>
+                            <p class="text-[10px] text-gray-500">Data sensor (.xlsx)</p>
+                        </div>
+                        <i data-lucide="download" class="w-5 h-5 text-gray-400"></i>
+                    </button>
+                    <button @click="exportData('pdf')" class="w-full p-4 rounded-2xl neu-button flex items-center gap-4">
+                        <div class="p-3 rounded-xl bg-[#F44336] shadow-lg shadow-red-200">
+                            <i data-lucide="file-text" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div class="flex-1 text-left">
+                            <p class="text-sm font-semibold text-gray-700">Laporan PDF</p>
+                            <p class="text-[10px] text-gray-500">Analisis lengkap (.pdf)</p>
+                        </div>
+                        <i data-lucide="download" class="w-5 h-5 text-gray-400"></i>
+                    </button>
+                </section>
+            </div>
+
+            <!-- Kolom Kanan -->
+            <div class="md:col-span-7 lg:col-span-8 space-y-6">
+                <section class="p-5 rounded-3xl neu-card h-full flex flex-col">
+                    <h3 class="text-sm font-semibold text-gray-600 mb-4 flex items-center gap-2">
+                        <i data-lucide="trending-up" class="w-4 h-4" style="color: #5B8FA3;"></i>
+                        Log Aktivitas Pompa
+                    </h3>
+                    <div class="space-y-3 flex-1 max-h-[400px] md:max-h-[800px] overflow-y-auto pr-2 custom-scrollbar" id="pump-log-container">
+                        <!-- Loading state -->
+                        <div x-show="isLoadingLogs" class="text-center py-4 text-gray-400 text-sm">
+                            <i data-lucide="loader-2" class="w-4 h-4 animate-spin inline-block mr-1"></i> Memuat log...
+                        </div>
+                        <!-- Empty state -->
+                        <div x-show="!isLoadingLogs && pumpLogs.length === 0" class="text-center py-4 text-gray-400 text-sm">
+                            Belum ada aktivitas pompa tercatat.
+                        </div>
+                        <!-- Log items -->
+                        <template x-for="log in pumpLogs.slice(0, 50)" :key="log.id">
+                            <div class="p-3.5 rounded-2xl neu-inset">
+                                <div class="flex items-center justify-between mb-1">
+                                    <div class="flex items-center gap-2" :class="log.status === 'ON' ? 'text-[#5B8FA3]' : 'text-[#E8956F]'">
+                                        <i :data-lucide="log.status === 'ON' ? 'power' : 'power-off'" class="w-4 h-4"></i>
+                                        <span class="text-xs font-semibold uppercase" x-text="log.status"></span>
+                                    </div>
+                                    <span class="text-xs text-gray-500" x-text="formatTime(log.logged_at)"></span>
+                                </div>
+                                <div class="flex items-center gap-2 text-xs text-gray-600">
+                                    <i data-lucide="cpu" class="w-3.5 h-3.5 text-gray-400"></i>
+                                    <span x-text="log.device_name"></span>
+                                    <span class="ml-auto text-gray-400 capitalize" x-text="'• ' + log.triggered_by"></span>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div x-show="isSidebarOpen" style="display: none;" class="fixed inset-0 bg-black/20 z-40 transition-opacity" @click="isSidebarOpen = false"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"></div>
+
+    <!-- Sidebar -->
+    <div class="fixed top-0 left-0 w-64 h-full neu-flat z-50 transform transition-transform duration-300 flex flex-col"
+         :class="isSidebarOpen ? 'translate-x-0' : '-translate-x-full'">
+        <div class="p-6 flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold text-gray-700">Menu Admin</h2>
+            <button @click="isSidebarOpen = false" class="p-2 rounded-xl neu-button text-gray-600">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <ul class="flex-1 px-6 space-y-4">
+            <li>
+                <a href="dashboardadmin.html" class="flex items-center gap-4 p-3 rounded-xl neu-inset text-[#5B8FA3] font-semibold">
+                    <i data-lucide="bar-chart-2" class="w-5 h-5"></i> Laporan
+                </a>
+            </li>
+        </ul>
+        <div class="p-6">
+            <button onclick="localStorage.setItem('isLoggedIn', 'false'); window.location.href='index.html'" class="w-full flex items-center justify-center gap-3 p-4 rounded-xl text-white font-semibold" style="background-color: #ff5252; box-shadow: 4px 4px 8px #bec3ca, -4px -4px 8px #ffffff;">
+                <i data-lucide="log-out" class="w-5 h-5"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Inisialisasi Ikon Lucide
+        lucide.createIcons();
+
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('adminDashboard', () => ({
+                isSidebarOpen: false,
+                allSelected: false,
+                isExporting: false,
+                pumpLogs: [],
+                isLoadingLogs: true,
+                devices: [
+                    { id: 'grow-matic',  name: 'Alat 1 (Tempat 1)', selected: false, data: { temp: '--', hum: '--', relay: false } },
+                    { id: 'grow_matic2', name: 'Alat 2 (Tempat 1)', selected: false, data: { temp: '--', hum: '--', relay: false } },
+                    { id: 'grow_matic3', name: 'Alat 3 (Tempat 2)', selected: false, data: { temp: '--', hum: '--', relay: false } },
+                    { id: 'grow_matic4', name: 'Alat 4 (Tempat 2)', selected: false, data: { temp: '--', hum: '--', relay: false } }
+                ],
+                get todayOnCount() {
+                    const today = new Date().toLocaleDateString('id-ID');
+                    return this.pumpLogs.filter(l => {
+                        const d = new Date(l.logged_at).toLocaleDateString('id-ID');
+                        return d === today && l.status === 'ON';
+                    }).length;
+                },
+                toggleAll() {
+                    this.allSelected = !this.allSelected;
+                    this.devices.forEach(d => d.selected = this.allSelected);
+                },
+                async fetchPumpLogs() {
+                    this.isLoadingLogs = true;
+                    try {
+                        const res = await axios.get('/api/log-pompa?limit=200');
+                        if (res.data && res.data.success) {
+                            this.pumpLogs = res.data.logs;
+                        }
+                    } catch (e) {
+                        console.error('Gagal memuat log pompa:', e);
+                    } finally {
+                        this.isLoadingLogs = false;
+                    }
+                },
+                formatTime(ts) {
+                    return new Date(ts).toLocaleString('id-ID', {
+                        day: '2-digit', month: '2-digit', year: 'numeric',
+                        hour: '2-digit', minute: '2-digit', second: '2-digit'
+                    });
+                },
+                async init() {
+                    // Ambil log pompa dari database
+                    this.fetchPumpLogs();
+
+                    // Ambil data sensor saat halaman dimuat
+                    this.devices.forEach(async (device) => {
+                        try {
+                            const res = await axios.get(`/api/proxy/sensor?device_id=${device.id}`);
+                            const val = res.data.val || res.data;
+                            const temp = val.temperature ?? val.temp ?? val.suhu;
+                            const hum = val.humidity ?? val.hum ?? val.kelembaban;
+                            device.data.temp = temp !== undefined ? parseFloat(temp).toFixed(1) : '--';
+                            device.data.hum = hum !== undefined ? parseFloat(hum).toFixed(1) : '--';
+                            device.data.relay = !!val.relay;
+                        } catch(e) {
+                            console.error('Gagal memuat data untuk', device.name);
+                        }
+                    });
+                },
+                async exportData(format) {
+                    const selectedDevices = this.devices.filter(d => d.selected);
+                    if (selectedDevices.length === 0) {
+                        alert('Pilih minimal satu alat untuk diunduh datanya.');
+                        return;
+                    }
+
+                    this.isExporting = true;
+                    let sensorData = [];
+
+                    try {
+                        // Ambil data sensor dari bucket
+                        for (const device of selectedDevices) {
+                            const res = await axios.get(`/api/proxy/bucket?device_id=${device.id}&limit=1000`);
+                            if (res.data && res.data.success && res.data.data) {
+                                const logs = Array.isArray(res.data.data) ? res.data.data : (res.data.data.buckets || []);
+                                logs.forEach(log => {
+                                    if (log.val) {
+                                        const temp = log.val.temperature ?? log.val.temp ?? log.val.suhu;
+                                        const hum = log.val.humidity ?? log.val.hum ?? log.val.kelembaban;
+                                        sensorData.push({
+                                            Waktu: new Date(log.ts || Date.now()).toLocaleString('id-ID'),
+                                            Alat: device.name,
+                                            'Suhu (°C)': temp !== undefined ? parseFloat(temp).toFixed(1) : '-',
+                                            'Kelembaban (%)': hum !== undefined ? parseFloat(hum).toFixed(1) : '-',
+                                            'Status Pompa': log.val.relay ? 'ON' : 'OFF'
+                                        });
+                                    }
+                                });
+                            }
+                        }
+
+                        // Ambil log pompa dari database (filter by alat terpilih)
+                        const selectedIds = selectedDevices.map(d => d.id);
+                        const pumpLogData = this.pumpLogs
+                            .filter(l => selectedIds.includes(l.device_id))
+                            .map(l => ({
+                                Waktu: this.formatTime(l.logged_at),
+                                Alat: l.device_name,
+                                Status: l.status,
+                                'Dipicu Oleh': l.triggered_by
+                            }));
+
+                        if (sensorData.length === 0 && pumpLogData.length === 0) {
+                            alert('Tidak ada data yang ditemukan untuk alat yang dipilih.');
+                            this.isExporting = false;
+                            return;
+                        }
+
+                        const now = new Date().getTime();
+
+                        if (format === 'excel') {
+                            const wb = XLSX.utils.book_new();
+
+                            // Sheet 1: Data Sensor
+                            if (sensorData.length > 0) {
+                                const ws1 = XLSX.utils.json_to_sheet(sensorData);
+                                XLSX.utils.book_append_sheet(wb, ws1, "Data Sensor");
+                            }
+
+                            // Sheet 2: Log Aktivitas Pompa
+                            if (pumpLogData.length > 0) {
+                                const ws2 = XLSX.utils.json_to_sheet(pumpLogData);
+                                XLSX.utils.book_append_sheet(wb, ws2, "Log Aktivitas Pompa");
+                            } else {
+                                const ws2 = XLSX.utils.json_to_sheet([{ Keterangan: 'Belum ada log aktivitas pompa.' }]);
+                                XLSX.utils.book_append_sheet(wb, ws2, "Log Aktivitas Pompa");
+                            }
+
+                            XLSX.writeFile(wb, `Laporan_GrowMatic_${now}.xlsx`);
+
+                        } else if (format === 'pdf') {
+                            const { jsPDF } = window.jspdf;
+                            const doc = new jsPDF();
+                            const teal = [91, 143, 163];
+
+                            // Halaman 1: Data Sensor
+                            doc.setFontSize(14);
+                            doc.setTextColor(...teal);
+                            doc.text("Laporan Data Sensor GrowMatic", 14, 15);
+                            doc.setFontSize(9);
+                            doc.setTextColor(100);
+                            doc.text(`Dicetak: ${new Date().toLocaleString('id-ID')}`, 14, 22);
+
+                            if (sensorData.length > 0) {
+                                doc.autoTable({
+                                    head: [Object.keys(sensorData[0])],
+                                    body: sensorData.map(r => Object.values(r)),
+                                    startY: 28,
+                                    styles: { fontSize: 7.5 },
+                                    headStyles: { fillColor: teal }
+                                });
+                            }
+
+                            // Halaman 2: Log Aktivitas Pompa
+                            doc.addPage();
+                            doc.setFontSize(14);
+                            doc.setTextColor(...teal);
+                            doc.text("Log Aktivitas Pompa GrowMatic", 14, 15);
+                            doc.setFontSize(9);
+                            doc.setTextColor(100);
+                            doc.text(`Dicetak: ${new Date().toLocaleString('id-ID')}`, 14, 22);
+
+                            const pumpRows = pumpLogData.length > 0
+                                ? pumpLogData.map(r => Object.values(r))
+                                : [['Belum ada log aktivitas pompa.', '', '', '']];
+
+                            doc.autoTable({
+                                head: [['Waktu', 'Alat', 'Status', 'Dipicu Oleh']],
+                                body: pumpRows,
+                                startY: 28,
+                                styles: { fontSize: 7.5 },
+                                headStyles: { fillColor: teal },
+                                columnStyles: {
+                                    2: { halign: 'center', fontStyle: 'bold' }
+                                }
+                            });
+
+                            doc.save(`Laporan_GrowMatic_${now}.pdf`);
+                        }
+                    } catch (error) {
+                        console.error('Export error:', error);
+                        alert('Terjadi kesalahan saat mengunduh data.');
+                    } finally {
+                        this.isExporting = false;
+                    }
+                }
+            }));
+        });
+    </script>
+</body>
+</html>

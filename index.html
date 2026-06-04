@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growmatic - Smart Farming System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-wrapper">
+                <img src="assets/images/logo.png" alt="Growmatic Logo" class="nav-logo">
+                <span class="nav-brand">Growmatic</span>
+            </div>
+
+            <div class="nav-actions">
+                <a href="login.html" class="nav-btn btn-login">Login</a>
+                <a href="register.html" class="nav-btn btn-signup">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Growmatic: Sistem Smart Farming untuk Optimalisasi Produksi Jamur</h1>
+            <p>Asisten IoT lengkap untuk pemantauan tanah, suhu, dan kontrol irigasi otomatis secara real-time.</p>
+            <div class="hero-buttons">
+                <a href="register.html" class="btn btn-primary">Start Free Trial</a>
+                <a href="#live-snapshot" class="btn btn-secondary">Watch Demo</a>
+            </div>
+        </div>
+        <div class="hero-image-card">
+            <div class="image-wrapper">
+                <img src="assets/images/kumbung.jpeg" alt="Growmatic System View">
+            </div>
+        </div>
+    </header>
+
+    <section class="smart-features-section">
+        <h2 class="section-title">Smart Features</h2>
+        
+        <div class="features-container">
+            <div class="feature-card">
+                <h3>Sensor Integration</h3>
+                <p>DHT22 Temperature & Humidity Sensors for constant monitoring.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Automatic & Manual Control</h3>
+                <p>Toggle between automatic irrigation mode and manual pump control.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Custom Scheduling</h3>
+                <p>Precision schedule settings with weekly calendar for pump activation.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Data Analytics</h3>
+                <p>Data buckets & historical trends with weekly moisture graph visualization.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section grey-bg">
+        <h2 class="section-title">Live System Snapshot</h2>
+        <div class="grid-3">
+            <div class="stat-card">
+                <small>Temperature</small>
+                <h2>26.7°C</h2>
+            </div>
+            <div class="stat-card">
+                <small>Humidity</small>
+                <h2>100%</h2>
+            </div>
+            <div class="stat-card">
+                <small>Pump Status</small>
+                <h2 class="off">OFF</h2>
+            </div>
+        </div>
+    </section>
+
+<section class="admin-reporting">
+    <h2 class="section-title">Admin Reporting Features</h2>
+    <p class="section-subtitle">Monitor and export your greenhouse data easily.</p>
+    
+        <div class="reporting-container">
+            <div class="report-card">
+                <div class="card-header">
+                    <i class="fas fa-chart-line icon-teal"></i>
+                    <h3>System Summary</h3>
+                </div>
+                <div class="report-content">
+                    <div class="stat-item"><span>Average Pump Activation:</span> <strong>4.2x/day</strong></div>
+                    <div class="stat-item"><span>Total Operation Time:</span> <strong>18.5 hours</strong></div>
+                    <div class="stat-item"><span>Water Efficiency:</span> <strong class="text-teal">94%</strong></div>
+                </div>
+                <div class="feature-tag tag-excel">Excel Export Ready</div>
+            </div>
+
+            <div class="report-card">
+                <div class="card-header">
+                    <i class="fas fa-history icon-orange"></i>
+                    <h3>Recent Activity Logs</h3>
+                </div>
+                <div class="report-content">
+                    <ul class="audit-list">
+                        <li><span class="log-time">10:15</span> - Pump Auto ON</li>
+                        <li><span class="log-time">08:33</span> - Pump Auto OFF</li>
+                        <li><span class="log-time">07:00</span> - Manual Override</li>
+                    </ul>
+                </div>
+                <div class="feature-tag tag-pdf">PDF Reporting Enabled</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="smart-network">
+        <h2 class="section-title">Our Smart Network</h2>
+        <div class="network-container">
+            <div class="network-card">
+                <div class="step-number">1</div>
+                <h3>Your Garden Devices</h3>
+                <p>ESP32 / DHT22 Sensors</p>
+            </div>
+            <div class="network-arrow"><i class="fas fa-chevron-right"></i></div>
+            <div class="network-card">
+                <div class="step-number">2</div>
+                <h3>The Cloud</h3>
+                <p>Connected via Thinger.io</p>
+            </div>
+            <div class="network-arrow"><i class="fas fa-chevron-right"></i></div>
+            <div class="network-card">
+                <div class="step-number">3</div>
+                <h3>Your Dashboard</h3>
+                <p>Accessible Anywhere</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h3 class="nav-brand">Growmatic</h3>
+                <p>Smart IoT Greenhouse Monitoring System</p>
+                <p>© 2026 Growmatic. All rights reserved.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#demo">Live Demo</a></li>
+                    <li><a href="#">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-envelope"></i> info@growmatic.io</p>
+                <p><i class="fas fa-headset"></i> support@growmatic.io</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
